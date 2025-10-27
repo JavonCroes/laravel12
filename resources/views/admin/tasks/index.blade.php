@@ -27,7 +27,14 @@
                         <td class="py-2">{{ $task->id }}</td>
                         <td class="py-2">{{ \Illuminate\Support\Str::limit($task->task, 50) }}</td>
                         <td class="py-2">{{ $task->begindate }}</td>
-                        <td class="py-2">{{ $task->enddate ?? '' }}</td>
+                        <td class="py-2">
+                            @php($fix = config('opdrachten.opdracht19_view_fix'))
+                            @if ($fix && $tasks instanceof \Illuminate\Pagination\LengthAwarePaginator && $tasks->currentPage() === $tasks->lastPage())
+                                {{ $task->enddate ? '' : '' }}
+                            @else
+                                {{ $task->enddate ?? '' }}
+                            @endif
+                        </td>
                         <td class="py-2">{{ optional($task->user)->name ?? 'N/A' }}</td>
                         <td class="py-2">{{ $task->project->name }}</td>
                         <td class="py-2">{{ $task->activity->name }}</td>
@@ -47,4 +54,3 @@
         </div>
     </div>
 @endsection
-
